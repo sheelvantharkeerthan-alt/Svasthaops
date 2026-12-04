@@ -1,148 +1,108 @@
-# 🚀 MLOps Platform
+# 🚀 SvasthaOps – End-to-End MLOps Platform
 
-An end-to-end MLOps platform that automates the entire ML lifecycle — from training to deployment to monitoring to self-healing retraining.
+<p align="center">
+  <strong>Build. Train. Deploy. Monitor. Automate.</strong>
+</p>
 
-![Status](https://img.shields.io/badge/Phase-1%20Foundation-blue)
-![Stack](https://img.shields.io/badge/Stack-React%20%2B%20FastAPI%20%2B%20MongoDB-green)
-
----
-
-## 🏗️ Architecture
-
-| Layer | Technology |
-|-------|-----------|
-| **Frontend** | React 18 + TypeScript + TailwindCSS v3 + Recharts |
-| **Backend** | FastAPI (Python 3.11) + Async/Await |
-| **Database** | MongoDB 7.0 (Motor async driver) |
-| **Cache** | Redis 7 |
-| **Storage** | MinIO (S3-compatible) |
-| **Auth** | JWT (python-jose + passlib) |
+<p align="center">
+  An end-to-end Machine Learning Operations platform designed to simplify and automate the complete machine learning lifecycle.
+</p>
 
 ---
 
-## ⚡ Quick Start
+## 📌 Overview
 
-### Prerequisites
+**SvasthaOps** is a web-based MLOps platform built to streamline the machine learning lifecycle, from experiment tracking and model training to deployment, monitoring, and automated retraining.
 
-- **Docker & Docker Compose** (for MongoDB, Redis, MinIO)
-- **Python 3.11+**
-- **Node.js 18+** & npm
+It addresses the common challenges faced by developers and ML engineers, including environment inconsistencies, experiment management, model versioning, deployment complexity, and model performance monitoring.
 
-### 1. Clone & Configure
+The platform brings essential MLOps capabilities together in one centralized workspace, helping developers manage machine learning workflows more efficiently and reproducibly.
 
-```bash
-cd "major project"
-cp .env.example .env
-```
+## 🎯 Project Objectives
 
-### 2. Start Infrastructure
-
-```bash
-docker-compose up -d
-```
-
-This starts:
-- MongoDB on `localhost:27017`
-- Redis on `localhost:6379`
-- MinIO on `localhost:9000` (Console: `localhost:9001`)
-
-### 3. Start Backend
-
-```bash
-cd backend
-python -m venv venv
-source venv/bin/activate     # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
-
-API Docs: [http://localhost:8000/docs](http://localhost:8000/docs)
-
-### 4. Start Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-App: [http://localhost:5173](http://localhost:5173)
+- Simplify end-to-end machine learning workflows.
+- Automate model training and deployment processes.
+- Maintain experiment history and model versions.
+- Provide centralized model management.
+- Monitor model performance and detect data drift.
+- Improve reproducibility through structured ML workflows.
+- Provide a scalable foundation for production-oriented ML operations.
 
 ---
 
-## 📁 Project Structure
+## ✨ Key Features
 
-```
-├── frontend/              # React + TypeScript (Vite)
-│   ├── src/
-│   │   ├── components/    # Reusable UI components
-│   │   ├── pages/         # Route-level pages
-│   │   ├── services/      # API client
-│   │   ├── store/         # Zustand state
-│   │   ├── types/         # TypeScript types
-│   │   └── utils/         # Helpers
-│   └── ...
-│
-├── backend/               # FastAPI
-│   ├── app/
-│   │   ├── api/routes/    # API endpoints
-│   │   ├── core/          # Config, DB, Auth
-│   │   ├── models/        # Pydantic schemas
-│   │   └── main.py        # App entrypoint
-│   └── ...
-│
-├── docker-compose.yml     # Infrastructure services
-├── .env.example           # Environment template
-└── README.md
-```
+### 1. Authentication & Workspace Management
+- JWT-based authentication.
+- Role-based access management.
+- User registration and login.
+- Dedicated ML project workspaces.
 
----
+### 2. Experiment Tracking
+- Track machine learning experiments.
+- Record hyperparameters and evaluation metrics.
+- Maintain experiment history.
+- Compare experiment results.
 
-## 🔑 Core Features (Phase 1)
+### 3. Model Registry & Versioning
+- Centralized model registry.
+- Model version management.
+- Model lifecycle and promotion workflow.
+- Model metadata and artifact management.
 
-| Feature | Description |
-|---------|------------|
-| **Authentication** | JWT-based auth with role management |
-| **Project Workspaces** | Create and manage ML project workspaces |
-| **Experiment Tracking** | Log hyperparameters, metrics, and artifacts |
-| **Model Registry** | Version models with stage promotion workflow |
-| **Model Upload** | Upload model artifacts to MinIO/S3 |
-| **Dashboard** | Real-time overview of all ML activities |
+### 4. ML Training Engine
+- Support for multiple machine learning frameworks.
+- Scikit-learn training workflows.
+- PyTorch training integration.
+- TensorFlow training integration.
+- Clustering and supervised learning workflows.
 
----
+### 5. Model Deployment
+- Model deployment management.
+- Model artifact upload.
+- REST API-based backend architecture.
+- Deployment lifecycle management.
 
-## 🔌 API Endpoints
+### 6. Monitoring & Drift Detection
+- Model performance monitoring.
+- Data drift detection.
+- Health monitoring.
+- Monitoring dashboards and analytics.
 
-| Method | Endpoint | Description |
-|--------|---------|-------------|
-| POST | `/api/v1/auth/register` | Create account |
-| POST | `/api/v1/auth/login` | Login |
-| GET | `/api/v1/auth/me` | Current user |
-| GET/POST | `/api/v1/projects` | List/Create projects |
-| GET/POST | `/api/v1/experiments` | List/Create experiments |
-| POST | `/api/v1/experiments/{id}/metrics` | Log metrics |
-| POST | `/api/v1/experiments/{id}/params` | Log parameters |
-| GET/POST | `/api/v1/models` | List/Register models |
-| POST | `/api/v1/models/{id}/versions` | Add model version |
-| PUT | `/api/v1/models/{id}/versions/{vid}/stage` | Promote stage |
-| POST | `/api/v1/upload/model` | Upload model file |
-| POST | `/api/v1/upload/artifact` | Upload experiment artifact |
+### 7. Automation & CI/CD Foundation
+- Background task processing.
+- Training and deployment task management.
+- Retraining workflow foundation.
+- Extensible pipeline orchestration.
+
+### 8. Developer SDK
+- Python SDK for interacting with SvasthaOps.
+- Experiment and model workflow utilities.
+- CLI support.
+- Integration with ML development workflows.
 
 ---
 
-## 📊 Roadmap
+## 🏗️ System Architecture
 
-- [x] **Phase 1**: Foundation & Core Infrastructure
-- [ ] **Phase 2**: Experiment Tracking & Model Registry (Advanced)
-- [ ] **Phase 3**: Training Engine & Pipeline Orchestration
-- [ ] **Phase 4**: Model Deployment & Serving
-- [ ] **Phase 5**: Monitoring & Drift Detection
-- [ ] **Phase 6**: Self-Healing Automation & CI/CD
-- [ ] **Phase 7**: Feature Store, Explainability & Collaboration
-- [ ] **Phase 8**: Production Scaling & Cloud Deployment
+SvasthaOps follows a modular architecture consisting of a frontend application, backend API, machine learning services, and supporting infrastructure.
 
----
-
-## 🤝 License
-
-MIT
+```text
+                 ┌──────────────────────┐
+                 │      USER            │
+                 └──────────┬───────────┘
+                            │
+                 ┌──────────▼───────────┐
+                 │   React Frontend     │
+                 │   TypeScript + Vite  │
+                 └──────────┬───────────┘
+                            │ REST API
+                 ┌──────────▼───────────┐
+                 │     FastAPI          │
+                 │   Backend Services   │
+                 └──────────┬───────────┘
+                            │
+          ┌─────────────────┼─────────────────┐
+          │                 │                 │
+  ┌───────▼──────┐  ┌───────▼──────┐  ┌───────▼──────┐
+  │ Experiment  
