@@ -1,0 +1,17 @@
+{
+  "checkpoint_id": "ckpt_1790417189_233ce7",
+  "project_id": "proj_1",
+  "name": "Job Code: job-run-100625",
+  "description": "Immutable code snapshot for background training job job_1790417189_f74d9f",
+  "trigger_type": "job_handoff",
+  "created_at": "2026-09-26T10:06:29.818256+00:00",
+  "created_by": "6ab61dd3c842d6a134efa964",
+  "total_files": 1,
+  "total_bytes": 624,
+  "files": [
+    {
+      "path": "data/sample_tabular_dataset.csv",
+      "size": 624
+    }
+  ]
+}

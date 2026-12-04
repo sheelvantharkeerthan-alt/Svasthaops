@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environment
+.env
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker volumes
+mongodb_data/
+redis_data/
+minio_data/
+
+# Build
+frontend/dist/
+backend/*.egg-info/
+
+# Logs
+*.log
+logs/
+
+# MinIO
+.minio.sys/
+*.zip
+backend/storage/workspaces/

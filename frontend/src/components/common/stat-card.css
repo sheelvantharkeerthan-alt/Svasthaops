@@ -1,0 +1,172 @@
+:root {
+  --sos-bg-card: #0c0b0f;
+  --sos-bg-card-hover: #100e14;
+  --sos-surface: rgba(255, 255, 255, 0.035);
+  --sos-border: rgba(255, 255, 255, 0.1);
+  --sos-border-top: rgba(255, 255, 255, 0.2);
+  --sos-text-0: #f5f2ec;
+  --sos-text-1: #a8a29a;
+  --sos-text-2: #6f6a64;
+  --sos-mint: #7fe0b8;
+  --sos-rose: #ff8a8a;
+  --sos-radius: 20px;
+}
+
+.sos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  perspective: 1600px;
+}
+
+.sos-card {
+  position: relative;
+  border: 1px solid var(--sos-border);
+  border-radius: var(--sos-radius);
+  background: var(--sos-surface);
+  transform-style: preserve-3d;
+  cursor: default;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.sos-card[role='button'] { cursor: pointer; }
+.sos-card--feature { grid-column: span 2; }
+.sos-card--feature .sos-metric { font-size: 42px; }
+
+.sos-card-glow {
+  position: absolute;
+  inset: -60%;
+  z-index: 0;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg, transparent 0deg,
+    var(--accent, #d9a857) 25deg,
+    transparent 90deg, transparent 360deg
+  );
+  opacity: 0;
+  transition: opacity 400ms ease;
+  animation: sos-spin 3.2s linear infinite;
+  animation-play-state: paused;
+  pointer-events: none;
+}
+.sos-card-glow.is-visible { opacity: 0.55; animation-play-state: running; }
+@keyframes sos-spin { to { transform: rotate(360deg); } }
+
+.sos-card-face {
+  position: relative;
+  z-index: 1;
+  background: var(--sos-bg-card);
+  border-radius: calc(var(--sos-radius) - 1px);
+  padding: 22px 22px 20px;
+  backface-visibility: hidden;
+  transition: background 300ms ease;
+  min-height: 100%;
+}
+.sos-card:hover .sos-card-face--front { background: var(--sos-bg-card-hover); }
+.sos-card-face--back { position: absolute; inset: 0; display: flex; align-items: center; padding: 22px; }
+
+.sos-card-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: opacity 350ms ease;
+  border-radius: inherit;
+}
+
+.sos-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 3;
+}
+
+.sos-card-label { font-size: 13px; color: var(--sos-text-1); font-weight: 500; }
+
+.sos-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--accent, #d9a857) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent, #d9a857) 35%, transparent);
+  color: var(--accent, #d9a857);
+  flex-shrink: 0;
+  transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 300ms ease;
+}
+.sos-card:hover .sos-icon {
+  transform: scale(1.12) rotate(-6deg);
+  box-shadow: 0 0 24px -4px var(--accent, #d9a857);
+}
+.sos-icon svg { width: 16px; height: 16px; }
+
+.sos-metric {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  position: relative;
+  z-index: 3;
+  color: var(--sos-text-0);
+}
+
+.sos-unit { font-size: 15px; font-weight: 500; color: var(--sos-text-1); }
+
+.sos-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--sos-text-2);
+  position: relative;
+  z-index: 3;
+}
+
+.sos-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  padding: 2px 6px 2px 5px;
+  border-radius: 6px;
+}
+.sos-delta--up { color: var(--sos-mint); background: rgba(127, 224, 184, 0.12); }
+.sos-delta--down { color: var(--sos-rose); background: rgba(255, 138, 138, 0.12); }
+.sos-delta--flat { color: var(--sos-text-1); background: rgba(255, 255, 255, 0.06); }
+.sos-delta svg { width: 10px; height: 10px; }
+
+.sos-hint {
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  z-index: 3;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  color: var(--sos-text-2);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.sos-card:hover .sos-hint { opacity: 0.7; }
+
+.sos-back-text { margin: 0; font-size: 14px; line-height: 1.6; color: var(--sos-text-1); }
+
+@media (max-width: 900px) {
+  .sos-card--feature { grid-column: span 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sos-card-glow, .sos-icon, .sos-card-face { transition: none; animation: none; }
+}

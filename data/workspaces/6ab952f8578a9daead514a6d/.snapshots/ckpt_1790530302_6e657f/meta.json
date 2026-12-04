@@ -1,0 +1,37 @@
+{
+  "checkpoint_id": "ckpt_1790530302_6e657f",
+  "project_id": "6ab952f8578a9daead514a6d",
+  "name": "Pre-Run: train.py",
+  "description": "Automated snapshot captured prior to executing train.py",
+  "trigger_type": "run_pre",
+  "created_at": "2026-09-27T17:31:42.018180+00:00",
+  "created_by": "6ab952c4578a9daead514a6c",
+  "total_files": 6,
+  "total_bytes": 3907,
+  "files": [
+    {
+      "path": "requirements.txt",
+      "size": 138
+    },
+    {
+      "path": "model.py",
+      "size": 487
+    },
+    {
+      "path": "README.md",
+      "size": 343
+    },
+    {
+      "path": "train.py",
+      "size": 913
+    },
+    {
+      "path": "data/sample_tabular_dataset.csv",
+      "size": 624
+    },
+    {
+      "path": "notebooks/experiment_exploration.ipynb",
+      "size": 1402
+    }
+  ]
+}

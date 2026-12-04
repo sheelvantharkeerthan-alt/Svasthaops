@@ -1,0 +1,41 @@
+{
+  "checkpoint_id": "ckpt_1790762188_9c80c4",
+  "project_id": "6abcdc52f18bb0ba9adc91e4",
+  "name": "Job Code: job-run-095626",
+  "description": "Immutable code snapshot for background training job job_1790762188_c4eeae",
+  "trigger_type": "job_handoff",
+  "created_at": "2026-09-30T09:56:28.995735+00:00",
+  "created_by": "6ab61dd3c842d6a134efa964",
+  "total_files": 7,
+  "total_bytes": 4988,
+  "files": [
+    {
+      "path": "requirements.txt",
+      "size": 139
+    },
+    {
+      "path": "model.pkl",
+      "size": 1074
+    },
+    {
+      "path": "model.py",
+      "size": 487
+    },
+    {
+      "path": "README.md",
+      "size": 344
+    },
+    {
+      "path": "train.py",
+      "size": 916
+    },
+    {
+      "path": "data/sample_tabular_dataset.csv",
+      "size": 624
+    },
+    {
+      "path": "notebooks/experiment_exploration.ipynb",
+      "size": 1404
+    }
+  ]
+}
